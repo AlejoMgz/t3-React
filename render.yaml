@@ -1,0 +1,33 @@
+# Configuración de despliegue en Render.
+# 1. Crea el Blueprint desde este archivo o un Web Service manual.
+# 2. Define DATABASE_URL con la cadena de Neon (sslmode=require).
+# 3. Define CORS_ORIGIN con la URL pública del servicio.
+services:
+  - type: web
+    name: nexo-moto
+    runtime: node
+    plan: free
+    region: oregon
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRES_IN
+        value: 7d
+      - key: DATABASE_URL
+        sync: false
+      - key: PG_POOL_MAX
+        value: "5"
+      - key: CORS_ORIGIN
+        sync: false
+      - key: SEED_DEMO
+        value: "true"
+      - key: VITE_API_URL
+        value: /api
