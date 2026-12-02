@@ -256,7 +256,7 @@ Si un usuario intenta abrir una ruta de administrador, es redirigido a su dashbo
 El repositorio incluye `render.yaml`. Puedes usar el Blueprint o crear un Web Service manual con:
 
 - **Runtime:** Node
-- **Build command:** `npm ci && npm run build`
+- **Build command:** `npm ci --include=dev && npm run build`
 - **Start command:** `npm start`
 - **Health check path:** `/api/health`
 
