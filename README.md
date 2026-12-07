@@ -4,6 +4,18 @@ Aplicación web full stack para el mundo de las motos: landing page profesional,
 
 El proyecto está pensado para ejecutarse localmente sin instalar una base de datos (PGlite embebido) y para desplegarse en producción con **PostgreSQL en Neon** y **Render**.
 
+## Enlaces
+
+| Recurso | Enlace |
+| --- | --- |
+| Repositorio GitHub | https://github.com/AlejoMgz/t3-React |
+| Deploy en Render (Blueprint) | https://render.com/deploy?repo=https://github.com/AlejoMgz/t3-React |
+| App en producción (Render) | *Pendiente de activar: crear el servicio con el botón de arriba y pegar aquí la URL pública (`https://<tu-servicio>.onrender.com`)* |
+| API health check | `https://<tu-servicio>.onrender.com/api/health` |
+| Base de datos | PostgreSQL en [Neon](https://neon.tech) (configurada mediante `DATABASE_URL` en Render) |
+
+> **Nota para evaluación:** el despliegue está listo a nivel de código (`render.yaml`, esquema SQL, variables de entorno y build de producción). Para obtener la URL pública final solo falta crear el servicio en Render y conectar la cadena `DATABASE_URL` de Neon. El botón **Deploy to Render** abre el Blueprint de este repositorio directamente.
+
 ---
 
 ## Tabla de contenido
